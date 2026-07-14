@@ -1,0 +1,74 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestão Operacional - ConnectThink</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+  <header class="top">
+    <div class="top-head">
+      <div class="top-copy">
+        <h1 class="interactive-title"><span class="title-main">GESTÃO OPERACIONAL</span> <span class="accent">CONNECTTHINK</span></h1>
+        <p>Controle visual de projetos, criticidade e entregas</p>
+      </div>
+      <div class="user-badge" aria-label="Usuário conectado">
+        <div class="avatar">U</div>
+        <div class="user-info"><span>Olá, Usuário</span></div>
+        <div class="user-menu" role="menu" aria-hidden="true">
+          <button type="button" class="menu-item" data-action="users">Usuários</button>
+        <button type="button" class="menu-item" data-action="gannt">Gannt</button>
+        <button type="button" class="menu-item" data-action="new-user">Cadastrar novo usuário</button>
+        <button type="button" class="menu-item" data-action="logout">Sair</button>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="card stat stat-total" role="button" aria-label="Projetos Ativos"><div class="num num-animated" id="totalProjects">0</div><div class="lbl">Projetos Ativos</div></div>
+      <div class="card stat stat-high" role="button" aria-label="Alta Criticidade"><div class="num num-animated" id="highCrit">0</div><div class="lbl">Alta Criticidade</div></div>
+      <div class="card stat stat-block" role="button" aria-label="Projetos com impeditivos"><div class="num num-animated" id="blockedCount">0</div><div class="lbl">Projetos com impeditivos</div></div>
+      <div class="card stat stat-done" role="button" aria-label="Concluídos"><div class="num num-animated" id="doneCount">0</div><div class="lbl">Concluídos</div></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="form-area">
+      <input id="projName" placeholder="Adicionar novo projeto" />
+      <input id="projResp" placeholder="Responsável" />
+      <input id="projStart" type="date" placeholder="Data inicial" />
+      <input id="projEnd" type="date" placeholder="Data final" />
+      <select id="projCrit">
+        <option value="Baixa">Baixa</option>
+        <option value="Média">Média</option>
+        <option value="Alta">Alta</option>
+      </select>
+      <button id="addBtn" class="btn primary">+ Adicionar Projeto</button>
+    </section>
+    <div id="formError" class="form-error" role="alert" aria-live="assertive"></div>
+
+    <section class="filters">
+      <div class="filters-row">
+        <div class="chips">
+          <button class="chip active" data-filter="all">Todos</button>
+          <button class="chip" data-filter="Alta">Alta</button>
+          <button class="chip" data-filter="Média">Média</button>
+          <button class="chip" data-filter="Baixa">Baixa</button>
+          <button class="chip" data-filter="Concluído">Concluído</button>
+        </div>
+      </div>
+      <input id="search" placeholder="Filtrar por nome de projeto" />
+    </section>
+
+    <section id="projects" class="projects-grid">
+      <!-- cards vão aqui -->
+    </section>
+  </main>
+  </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

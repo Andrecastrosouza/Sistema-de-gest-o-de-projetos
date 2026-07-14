@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastro de Usuário - ConnectThink</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-top">
+      <div class="page-copy">
+        <span class="eyebrow">ConnectThink</span>
+        <h1>Cadastro de usuário</h1>
+        <p>Preencha os dados abaixo para criar um novo perfil de acesso.</p>
+      </div>
+      <div class="page-hero-badge">
+        <span>Perfil</span>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="form-card">
+        <div class="form-head">
+          <h2>Nova conta</h2>
+          <p>Campos obrigatórios são marcados com <strong>*</strong>.</p>
+        </div>
+        <form class="user-form" action="#" method="post" novalidate>
+          <div class="field-row">
+            <label for="firstName">Nome <span>*</span></label>
+            <input id="firstName" name="firstName" type="text" placeholder="Digite o nome" required>
+          </div>
+
+          <div class="field-row">
+            <label for="lastName">Sobrenome <span>*</span></label>
+            <input id="lastName" name="lastName" type="text" placeholder="Digite o sobrenome" required>
+          </div>
+
+          <div class="field-row">
+            <label for="area">Área de atuação <span>*</span></label>
+            <input id="area" name="area" type="text" placeholder="Ex: Consultoria, Operações" required>
+          </div>
+
+          <div class="field-row split-row">
+            <div>
+              <label for="birthDate">Data de nascimento <span>*</span></label>
+              <input id="birthDate" name="birthDate" type="date" required>
+            </div>
+            <div>
+              <label for="email">E-mail <span>*</span></label>
+              <input id="email" name="email" type="email" placeholder="usuario@connectthink.com" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label for="profile">Perfil <span>*</span></label>
+            <select id="profile" name="profile" required>
+              <option value="">Selecione um perfil</option>
+              <option value="Admin">Admin</option>
+              <option value="Consultor">Consultor</option>
+            </select>
+          </div>
+
+          <div class="actions-row">
+            <button type="reset" class="btn ghost">Limpar</button>
+            <button type="submit" class="btn primary">Salvar usuário</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div id="successToast" class="success-toast" aria-live="polite" aria-hidden="true">
+    <div class="toast-card">
+      <div class="toast-title">Cadastro realizado com sucesso!</div>
+      <div class="toast-message">Seja bem-vindo(a) ao ConnectThink.</div>
+    </div>
+    <div class="fireworks">
+      <span class="spark spark-1"></span>
+      <span class="spark spark-2"></span>
+      <span class="spark spark-3"></span>
+      <span class="spark spark-4"></span>
+      <span class="spark spark-5"></span>
+    </div>
+  </div>
+  <script>
+    const form = document.querySelector('.user-form');
+    const successToast = document.getElementById('successToast');
+    const closeToast = () => {
+      successToast.classList.remove('active');
+      successToast.setAttribute('aria-hidden', 'true');
+    };
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      successToast.classList.add('active');
+      successToast.setAttribute('aria-hidden', 'false');
+      window.setTimeout(closeToast, 4200);
+    });
+  </script>
+</body>
+</html>

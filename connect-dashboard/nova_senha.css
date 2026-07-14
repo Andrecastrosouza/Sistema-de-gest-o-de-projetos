@@ -1,0 +1,170 @@
+:root{
+  --bg:#071028;
+  --panel:#0f1826;
+  --text:#eaf6ff;
+  --muted:#9aa6b2;
+  --accent:#3ad8ff;
+  --accent-strong:#6b4bff;
+}
+*{
+  box-sizing:border-box;
+  font-family:Poppins,system-ui,Arial,sans-serif;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top, rgba(58,216,255,0.14), transparent 24%), linear-gradient(180deg,#050b1d 0%,#071028 28%,#071028 100%);
+  color:var(--text);
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+.reset-shell{
+  width:min(520px,100%);
+}
+.reset-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:32px;
+  padding:40px 36px;
+  box-shadow:0 36px 80px rgba(0,0,0,0.28);
+  backdrop-filter:blur(14px);
+}
+.eyebrow{
+  display:inline-flex;
+  margin-bottom:22px;
+  padding:10px 14px;
+  border-radius:999px;
+  background:rgba(58,216,255,0.12);
+  color:var(--accent);
+  font-size:12px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  font-weight:700;
+}
+.reset-card h1{
+  margin:0 0 16px;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+  text-shadow:none;
+  max-width:none;
+  margin-bottom:18px;
+}
+.reset-art{
+  position:relative;
+  width:100%;
+  min-height:240px;
+  margin-bottom:32px;
+  border-radius:28px;
+  overflow:hidden;
+  background:radial-gradient(circle at 40% 20%, rgba(58,216,255,0.24), transparent 26%), radial-gradient(circle at 70% 30%, rgba(107,75,255,0.18), transparent 24%), rgba(6,12,28,0.95);
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 20px 44px rgba(0,0,0,0.24);
+}
+.reset-glow{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at center, rgba(74,184,255,0.12), transparent 45%);
+  pointer-events:none;
+}
+.reset-ring{
+  position:absolute;
+  inset:20% 18%;
+  border:1px solid rgba(58,216,255,0.4);
+  border-radius:50%;
+  box-shadow:0 0 32px rgba(58,216,255,0.14);
+  animation:spinRing 10s linear infinite;
+}
+.reset-cube{
+  position:absolute;
+  inset:30% 30%;
+  width:120px;
+  height:120px;
+  transform-style:preserve-3d;
+  transform:rotateX(-22deg) rotateY(32deg);
+  animation:rotateCube 6s ease-in-out infinite;
+}
+.cube-face{
+  position:absolute;
+  width:120px;
+  height:120px;
+  background:linear-gradient(135deg, rgba(58,216,255,0.9), rgba(107,75,255,0.7));
+  border:1px solid rgba(255,255,255,0.16);
+  box-shadow:0 12px 30px rgba(0,0,0,0.18);
+}
+.cube-front{transform:translateZ(60px);}
+.cube-back{transform:rotateY(180deg) translateZ(60px);}
+.cube-left{transform:rotateY(-90deg) translateZ(60px);}
+.cube-right{transform:rotateY(90deg) translateZ(60px);}
+.cube-top{transform:rotateX(90deg) translateZ(60px);}
+.cube-bottom{transform:rotateX(-90deg) translateZ(60px);}
+.reset-form{
+  display:grid;
+  gap:20px;
+}
+.reset-form label{
+  font-size:14px;
+  font-weight:600;
+  color:var(--text);
+}
+.reset-form input{
+  width:100%;
+  min-height:52px;
+  padding:14px 16px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(11,22,42,0.96);
+  color:var(--text);
+  font-size:15px;
+  outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.reset-form input:focus{
+  border-color:rgba(58,216,255,0.38);
+  box-shadow:0 0 0 4px rgba(58,216,255,0.12);
+}
+.btn{
+  border:0;
+  border-radius:16px;
+  padding:16px 20px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn.primary{
+  background:linear-gradient(90deg,#14b8ff,#6b4bff);
+  color:#071028;
+}
+.btn.primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 18px 32px rgba(20,184,255,0.24);
+}
+@keyframes spinRing{
+  0%{transform:rotate(0deg);}
+  100%{transform:rotate(360deg);}
+}
+@keyframes rotateCube{
+  0%,100%{transform:rotateX(-22deg) rotateY(32deg);}
+  50%{transform:rotateX(-22deg) rotateY(392deg);}
+}
+@media (max-width:520px){
+  .reset-card{
+    padding:28px 22px;
+  }
+  .reset-card h1{
+    font-size:32px;
+  }
+  .reset-art{
+    min-height:200px;
+  }
+  .reset-cube{
+    inset:28% 28%;
+    width:100px;
+    height:100px;
+  }
+}
